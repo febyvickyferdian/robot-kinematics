@@ -2,7 +2,13 @@ import math
 
 import pytest
 
-from diffdrive.kinematics import forward, integrate_pose, inverse, saturate
+from diffdrive.kinematics import (
+    forward,
+    integrate_pose,
+    inverse,
+    odometry_from_ticks,
+    saturate,
+)
 
 L = 0.30
 
@@ -45,3 +51,19 @@ def test_saturasi_menjaga_rasio():
 
     assert vr == pytest.approx(0.8)
     assert vl / vr == pytest.approx(0.5)
+def test_odometry_kedua_roda_bergerak_lurus():
+    delta_s, delta_theta = odometry_from_ticks(
+        100, 100, 500, 0.05, L
+    )
+
+    assert delta_s == pytest.approx(0.062831853)
+    assert delta_theta == pytest.approx(0.0)
+
+
+def test_odometry_kedua_roda_berbeda():
+    delta_s, delta_theta = odometry_from_ticks(
+        100, 200, 500, 0.05, L
+    )
+
+    assert delta_s == pytest.approx(0.09424778)
+    assert delta_theta == pytest.approx(0.20943951)
