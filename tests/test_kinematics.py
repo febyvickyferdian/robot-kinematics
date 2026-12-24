@@ -2,7 +2,7 @@ import math
 
 import pytest
 
-from diffdrive.kinematics import forward, integrate_pose, inverse
+from diffdrive.kinematics import forward, integrate_pose, inverse, saturate
 
 L = 0.30
 
@@ -39,3 +39,9 @@ def test_inverse_kebalikan_forward():
 
     assert v == pytest.approx(0.4)
     assert w == pytest.approx(0.8)
+
+def test_saturasi_menjaga_rasio():
+    vl, vr = saturate(0.5, 1.0, 0.8)
+
+    assert vr == pytest.approx(0.8)
+    assert vl / vr == pytest.approx(0.5)
