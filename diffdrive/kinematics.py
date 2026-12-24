@@ -29,3 +29,13 @@ def inverse(v: float, w: float, wheel_base: float) -> tuple[float, float]:
     v_left = v - w * wheel_base / 2.0
     v_right = v + w * wheel_base / 2.0
     return v_left, v_right
+
+def saturate(v_left: float, v_right: float, v_max: float) -> tuple[float, float]:
+    """Membatasi kecepatan roda secara proporsional tanpa mengubah rasio."""
+    peak = max(abs(v_left), abs(v_right))
+
+    if peak <= v_max:
+        return v_left, v_right
+
+    k = v_max / peak
+    return v_left * k, v_right * k
